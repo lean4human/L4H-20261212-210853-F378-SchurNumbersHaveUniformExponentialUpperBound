@@ -31,8 +31,8 @@
         "locator": "Some unsolved problems, 1961, Problem 20, printed pp. 232–233, especially the first paragraph on p. 233. Extremal problems in number theory, 1965, printed p. 188, gives the inverse formulation.",
         "path": "README.md",
         "prior_credit": "Issai Schur proved finite forcing and early bounds. Paul Erdős recorded the exponential conjecture in 1961 and posed the equivalent inverse form in 1965. The first proposer is undocumented in the sources examined. Abbott and Hanson established the product inequality for the root limit. Xu, Xie and Chen, Ageron and coauthors, Heule, Bengone and coauthors, and Chen, Zhu and Long supply quantitative or finite-colour results.",
-        "revision": "1fd8f13230a57fc056320efa5902b28327f256ed",
-        "sha256": "1116bcba055bf4ad42eb1d63e2ef45ae019e8c8aa02f245fcb58d7fc43b55ede"
+        "revision": "ac36ced43b02b0cffd9665462c66c0edfdc215e0",
+        "sha256": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632"
       },
       "state": "preparing",
       "target_digest": "2cd6bf499761289d2060c3ff4ca8a12eedfee30ef836933f3fac535e29ac61aa"
