@@ -24,6 +24,30 @@
           "value": "证明或否证可判定加法强制阈值的对数是否至多随颜色数线性增长，等价地判定其根增长率是否有限。"
         }
       },
+      "review": {
+        "boundary_cases": "k=0 被显式排除。对 k>0，N=0 时有空映射且无三元组，N=1 时有着色且 1+1≠1。k=1 时 1+1=2 给出 f(1)=2，故正解的 C 必须大于 2。N=f(k) 正好首次强制，严格上界排除 N=C^k。",
+        "correspondence": {
+          "conclusion": "每个正 k 都存在严格短于 C^k 的强制区间。若存在此 N，则 f(k)≤N<C^k。若 f(k)<C^k，则直接取 N=f(k)，得到冻结命题。",
+          "correspondence": "管理详情和审核坐标均为 revision 4。中英文题名、题面、假设及来源均与管理详情逐字相符。两份冻结文件与此前审核的字节一致，实际 Target.lean 的 SHA-256 与审核坐标一致。KaTeX 0.19.1 严格模式渲染了两种语言的全部 34 处公式。",
+          "definitions": "f(k) 是区间 [1,N] 的最小正强制长度。S(k) 是同一三元组条件下最大的可避长度。限制颜色映射可见强制性随 N 单调，故 f(k)=S(k)+1。有限型元素 i 表示整数 i.val+1。",
+          "hypotheses": "C 是正实数且在全称颜色数 k 之前选取。k 是正自然数，N 是自然数。每个从 Fin N 到 Fin k 的映射都参与量化。三个见证均在 Fin N 内，允许两个加数相同。",
+          "reviewer": "site-review-0d2577-xWFqLA9MnNr6blYxIQaqMxSED0cMNfPeQntg",
+          "scope": "本条覆盖 E483 的统一指数上界及其有限根极限和普通无和类对数下界两种等价表述。原题一般估计、Turán 的互异加数区间题、H*、固定颜色数精确值、Gaiser 限制型问题与 E183 图边染色另有各自的范围。",
+          "source_statement": "Erdős 1961 年第 20 题从印刷页 232 底至 233 首段，先引舒尔定理，再写“it has been conjectured that”并列 f(n)<cⁿ 与 f(n)¹⁄ⁿ→C。1962 年印刷页 233 明写 C<∞。1965 年印刷页 188 末段问 H(n)>c log n。E483 的“In particular”标出本次所录的统一指数上界子问。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=13 https://users.renyi.hu/~p_erdos/1962-23.pdf#page=6 https://users.renyi.hu/~p_erdos/1965-02.pdf#page=8 https://www.erdosproblems.com/483"
+        },
+        "dependencies": "固定上游 FormalConjectures/ErdosProblems/483.lean，提交 9bc65daced6ad17f08f3fada894af359ce75c38b，Git blob 37042fa62e1cb70657f147a35b84b911a561202c。静态核读表明，该声明的 Forces 与 HasTriple 展开即实际目标，声明以 sorry 留待解答。舒尔定理给出最小值的存在性，Abbott–Hanson 乘积不等式与 Fekete 引理给出扩展根极限，H 的等价表述由分区色数与阈值的反演得到。https://matwbn.icm.edu.pl/ksiazki/aa/aa20/aa2028.pdf#page=4",
+        "domains": "正整数区间 [1,N] 与 Fin N 经 i↦i.val+1 双射。颜色是 k 个可用标签，函数可非满射。加法和等号在自然数上，N 转为实数与实数 C 的自然数次幂比较。",
+        "evidence": {
+          "audit_sha256": "7412debb5fcb836b89db9646e3aab950cab3b041e81930182d2c07dc19f2dc20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a02eb62ea1c412a4749af8e838d0df170142a419d6af0671b0fd248e2440265"
+        },
+        "nonvacuity": "对正 k 总有常值着色，舒尔定理提供有限强制长度。有限个 k 的结果可由增大统一常数兼容，正解须覆盖全部 k。否解要求每个 C>0 都有某个 k>0，使所有 N<C^k 均存在避开该三元组的着色。",
+        "preparer": "site-publication-ac36ced43b02b0cffd9665462c66c0edfdc215e0",
+        "reviewer": "site-review-0d2577-xWFqLA9MnNr6blYxIQaqMxSED0cMNfPeQntg",
+        "source_sha256": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632",
+        "target_digest": "2cd6bf499761289d2060c3ff4ca8a12eedfee30ef836933f3fac535e29ac61aa"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "ac36ced43b02b0cffd9665462c66c0edfdc215e0",
         "sha256": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cd6bf499761289d2060c3ff4ca8a12eedfee30ef836933f3fac535e29ac61aa"
     }
   }

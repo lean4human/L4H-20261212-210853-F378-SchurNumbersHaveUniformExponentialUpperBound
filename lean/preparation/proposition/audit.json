@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 和 N=1 都有着色且无解。N=f(k) 合法，之前的初段可避开。",
+      "clause": "least-forcing-threshold",
+      "conclusion": "从存在 N<C^k 且强制推出 f(k)<C^k。反向取 N=f(k)。",
+      "definitions": "f(k) 是最小正强制长度。对任何通过 Lean 强制性条件的 N，都有 f(k)≤N。",
+      "dependencies": "舒尔定理和自然数良序给出最小值。区间限制使强制性随长度单调。",
+      "hypotheses": "k>0，C>0，所有三元组成员在初段内。舒尔定理保证可取最小值。",
+      "nonvacuity": "常值着色确保存有颜色映射，强制全称须实际给出三元组。",
+      "quantifiers": "对每个正自然数 k，强制性对全部着色取全称，见证三元组可依赖着色。N 是可随 k 变化的自然数。",
+      "scope_and_credit": "第 20 题首段与 E483 指定子问相符，Paul Erdős 是已核原文作者。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=13 https://www.erdosproblems.com/483",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 强迫 C>2。N=C^k 时严格不等式不成立。",
+      "clause": "uniform-strict-bound-zh",
+      "conclusion": "按严格不等式比较。若另有大 k 的统一非严格指数界，扩大常数即可覆盖有限前缀及全部等号情形。",
+      "definitions": "C 为实数，k 为自然数，C^k 是自然数次幂。N 经显式实数转换参与比较。",
+      "dependencies": "依赖最小阈值与强制见证的双向蕴含，以及实数序与自然数次幂。",
+      "hypotheses": "k 的正性和 C 的正性均写入目标。k 可取任意正自然数，C 对整个范围统一选取。",
+      "nonvacuity": "否定命题要求任意正 C 都能找到正 k 失败。固定 k 的下界可由扩大 C 兼容。",
+      "quantifiers": "先存在一个 C>0，再对所有 k>0，依 k 选择 N。颜色全称量词位于 N 之后。",
+      "scope_and_credit": "1961 年第 20 题的指数上界子问要求判定统一指数界是否存在。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=13 https://www.erdosproblems.com/483",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一色长度二的见证是索引 (0,0,1)。强制性随 N 单调，故不会在首次强制后重新出现可避长度。",
+      "clause": "finite-interval-and-colouring",
+      "conclusion": "目标强制普通舒尔三元组。S(k) 最大可避与 f(k) 最小强制相邻，是同一阈值的两种约定。",
+      "definitions": "i.val+1 取 [1,N] 内且遍历该区间。两条相邻颜色等式蕴含三个颜色一致。",
+      "dependencies": "Schur 定理给有限阈值。Heule v1 脚注 1 直接区分两种约定。https://arxiv.org/pdf/1711.08076v1#page=1",
+      "hypotheses": "染色允许非满射。三个变量可重复取值，整数加法在正整数初段内解释。",
+      "nonvacuity": "k>0 可构造常值着色。N=0 时存在空函数，但不存在 Fin 0 元素，无法强制。",
+      "quantifiers": "全称遍历 Fin N 到 Fin k 的全部函数。每种着色分别存在一组三个 Fin N 元素。",
+      "scope_and_credit": "1961 年第 20 题首段使用 x+y=z。后续 Turán 段落另要求 x≠y，1965 年 H* 也另行规定互异元素。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 k=1 且 N=2，索引 (0,0,1) 成立。N=1 时无法容纳右端。",
+      "clause": "ordinary-schur-triple-zh",
+      "conclusion": "三项同色且前两项和等于第三项。正整数加法推出第三项大于前两项，两加数可相等。",
+      "definitions": "Lean 用 val+1 把三个索引映到正整数后相加。颜色相等的传递性给出同色。",
+      "dependencies": "有限型索引的双射与等式传递性给出目标解释，舒尔定理支持假设段的阈值存在性。",
+      "hypotheses": "颜色映射可以使用部分标签，三个整数均为正且不大于 N。",
+      "nonvacuity": "k>0 时存在颜色映射。N=1 提供有着色却无法找到三元组的实例。",
+      "quantifiers": "对每种着色存在 a、b、c 三个见证，均来自同一个 Fin N。a 与 b 可取同一元素。",
+      "scope_and_credit": "普通舒尔定义及两种阈值记号见 Abbott–Hanson 第 1 节与 Heule 脚注 1。https://matwbn.icm.edu.pl/ksiazki/aa/aa20/aa2028.pdf#page=1 https://arxiv.org/pdf/1711.08076v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空区间和单元素区间均可避开三元组。最小阈值一经达到，所有更长区间也强制。",
+      "clause": "least-forcing-threshold-zh",
+      "conclusion": "小于指数界的任一强制长度给出 f(k)<C^k，并可由 f(k) 本身构造 Lean 所需的见证。",
+      "definitions": "中文的最小正整数 N 是所有强制区间长度中的最小值，f(k)≤每个强制长度。",
+      "dependencies": "自然数良序给出最小值。把更长区间的任意着色限制到已有强制初段，得到长度单调性。",
+      "hypotheses": "舒尔定理保证正颜色数对应有限阈值。颜色函数的定义域是该长度的正整数初段。",
+      "nonvacuity": "正颜色数保证有常值着色，因此每种着色的三元组要求有实际适用对象。",
+      "quantifiers": "任取正整数 k 后选择 N。区间须适用于每个着色，三元组可随该着色选取。",
+      "scope_and_credit": "中文所述最小强制长度对应 Erdős 第 20 题及 E483 目录的定义。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=13 https://www.erdosproblems.com/483",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L 可为 +∞。有限极限也可以等于某个上界常数，严格上界直接增大该常数。",
+      "clause": "root-limit",
+      "conclusion": "扩展根极限 L=supₖ f(k)^(1/k)。若 L 有限，取 C>L。若目标成立，则 L≤C。",
+      "definitions": "Abbott–Hanson 的 f 记号表示 S。其推论给 S(m+n)≥2S(m)S(n)+S(m)+S(n)，故本题的 f(m+n)≥f(m)f(n)。",
+      "dependencies": "舒尔定理给正有限阈值，Abbott–Hanson p.180 推论 2.1 给乘积不等式，再对 log f 应用 Fekete 引理。https://matwbn.icm.edu.pl/ksiazki/aa/aa20/aa2028.pdf#page=4",
+      "hypotheses": "f(k)≥2 且对每个正 k 有限。log f(k) 超可加，Fekete 引理适用于扩展实数上确界。",
+      "nonvacuity": "超可加性给出极限存在及上确界表达式，容许无界增长。是否有限仍需判定。",
+      "quantifiers": "根极限沿全部正整数 k。有限性等价于存在一个对全部 k 有效的实数上界常数，严格形式可取更大的常数。",
+      "scope_and_credit": "1961 年首段写出根极限，1962 年 p.233 明写有限性。Abbott–Hanson 提供乘积不等式。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=13 https://users.renyi.hu/~p_erdos/1962-23.pdf#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 时 H(1)=1，log 1=0。S(k)≥1 保证代入 H 有定义。C>2 保证 log C>0。",
+      "clause": "inverse-sum-free-partition",
+      "conclusion": "若 f(k)<C^k，取 k=H(N) 得 N<C^H(N)，即 H(N)>log(N)/log(C)。反向取 N=S(k)，由 H(S(k))≤k 得 S(k)<exp(k/d)，于是 f(k)<(2exp(1/d))^k。",
+      "definitions": "H(N)≤k 当且仅当区间可用至多 k 色避开三元组，等价于 N<f(k)。",
+      "dependencies": "依赖着色与非空颜色类划分的对应、强制性单调、f(k)=S(k)+1 及指数对数互逆。",
+      "hypotheses": "无和类排除包括两加数相同在内的同类加法解。对数取自然底，换底只改正比例常数。",
+      "nonvacuity": "单元素划分给 H(N) 的候选，舒尔定理给 f(k)。两端阈值都可实际取到。",
+      "quantifiers": "H(N) 取每个正 N 的最少类数。问题是同一个 d>0 给所有正 N 一个严格对数下界。",
+      "scope_and_credit": "Erdős 1965 年 p.188 末段提出 H 问题。紧随的 H* 使用不同元素，另有结论。https://users.renyi.hu/~p_erdos/1965-02.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "根极限容许 +∞。N=1 时对数下界成立。严格性由选更大的指数常数得到。",
+      "clause": "equivalent-forms-zh",
+      "conclusion": "扩展根极限是所有 f(k)^(1/k) 的上确界，有限时可选严格更大的 C。指数上界通过 H(N)≤k ⇔ N<f(k) 等价于 H 的正对数下界。",
+      "definitions": "普通无和类给 H(N)≤k 当且仅当 N<f(k)。Abbott–Hanson 的乘积不等式使 log f 超可加。",
+      "dependencies": "根极限用 Abbott–Hanson 推论与 Fekete 引理。划分反演用阈值、正整数区间以及指数与对数互逆。https://matwbn.icm.edu.pl/ksiazki/aa/aa20/aa2028.pdf#page=4",
+      "hypotheses": "舒尔定理保证每个正 k 的 f(k) 有限且为正。两项等价都采用允许相同加数的普通舒尔定义。",
+      "nonvacuity": "两项改写均保留真假信息。任一项若获完整证明或否证，即回答当前冻结命题。",
+      "quantifiers": "沿正整数 k 取根极限，统一 C 针对所有正 k。反演形式的统一对数常数针对所有正区间长度。",
+      "scope_and_credit": "1962 年 p.233 给有限根极限表述，1965 年 p.188 给 H 问题，均归于 Erdős 的相应原文。https://users.renyi.hu/~p_erdos/1962-23.pdf#page=6 https://users.renyi.hu/~p_erdos/1965-02.pdf#page=8",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a02eb62ea1c412a4749af8e838d0df170142a419d6af0671b0fd248e2440265",
+  "repository": "lean4human/L4H-20261212-210853-F378-SchurNumbersHaveUniformExponentialUpperBound",
+  "reviewer_operation": "site-review-0d2577-xWFqLA9MnNr6blYxIQaqMxSED0cMNfPeQntg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 1961 年第 20 题 p.232 末至 p.233 首段确定区间、强制阈值和指数上界，E483 的 In particular 标出所录子问。最小强制阈值与严格低于 C^k 的强制区间双向等价。扩展根极限和普通无和分区的反演保留同一子问的真假。\n\n更正回执为 HTTP 200，管理详情及审核坐标均回读为 revision 4。原引文 0 的 origin.proposers 已清空，sourceYear 为 1961，role 仍为 original-conjecture。1961 年 p.233 首段以 it has been conjectured that 记录猜想。1962 年 p.233 明写有限根极限，1965 年 p.188 由 Erdős 提出 H 的等价问题，支持作者归功。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=13 https://users.renyi.hu/~p_erdos/1962-23.pdf#page=6 https://users.renyi.hu/~p_erdos/1965-02.pdf#page=8\n\n引文 6 的中英文定位均已补齐。Eliahou 第 2 页第 1 节和第 4 页第 2.4 节推论 2 给出归功于 Xu、Xie、Chen 的阶乘拉姆齐上界。第 6 页第 3.2 节式 (6) 给出舒尔数转移关系，第 7 页参考文献 [15] 载有 2002 年出处。按边的正差着色得 f(k)≤R_k(3)−1，故 k≥4 时 f(k)≤(e−1/6)k!。该引文提供定量背景。https://math.colgate.edu/~integers/u54/u54.pdf#page=2 https://math.colgate.edu/~integers/u54/u54.pdf#page=4 https://math.colgate.edu/~integers/u54/u54.pdf#page=6 https://math.colgate.edu/~integers/u54/u54.pdf#page=7\n\n截至 2026 年 12 月 12 日，固定 E483 页面与所核研究支持该精确子问仍开放。Ageron 等给根增长率下界 380^(1/5)，Bengone 等改进两步下界递推，Chen、Zhu、Long 给 S(6)≥537 及若干有限颜色数的下界，Heule 给 S(5)=160。E183 的超指数结果是图边染色阈值的下界，正差转移给出的方向是 f(k)≤R_k(3)−1。https://www.erdosproblems.com/483 https://arxiv.org/pdf/2112.03175v2#page=7 https://arxiv.org/pdf/2607.15034v1#page=4 https://arxiv.org/pdf/2610.31362v1#page=1 https://arxiv.org/pdf/1711.08076v1#page=1 https://www.erdosproblems.com/183",
+  "source_digest": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632",
+  "target_id": "proposition"
+}

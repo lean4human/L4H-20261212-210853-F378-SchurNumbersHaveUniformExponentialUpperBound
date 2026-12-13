@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, let $f(k)$ be the least positive integer $N$ such that every colouring of $\\{1,\\ldots,N\\}$ with $k$ available colours contains a monochromatic triple $x,y,z$ with $x+y=z$.\n\nIs there a real constant $c>0$, independent of $k$, such that\n$$\nf(k)<c^k\\qquad\\text{for every positive integer }k?\n$$",
+      "id": "least-forcing-threshold",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 0 < k →\n  ∃ N : ℕ, (N : ℝ) < C ^ k ∧\n    ∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在与 $k$ 无关的实常数 $c>0$，使得\n$$\nf(k)<c^k\\qquad\\text{对所有正整数 }k\\text{ 成立}\n$$",
+      "id": "uniform-strict-bound-zh",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 0 < k →\n  ∃ N : ℕ, (N : ℝ) < C ^ k ∧\n    ∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All three entries belong to $\\{1,\\ldots,N\\}$. A colouring may leave some colours unused. The summands may coincide, as in $1+1=2$. Schur's theorem ensures that the least forcing length exists. In the alternative convention, the Schur number $S(k)$ is the largest length that can still avoid such a triple, so $f(k)=S(k)+1$.",
+      "id": "finite-interval-and-colouring",
+      "lean_fragment": "∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "三元组的每一项都在 $\\{1,\\ldots,N\\}$ 中。染色可以有未使用的颜色。两个加数可以相同，例如 $1+1=2$。舒尔定理保证最小强制长度存在。按另一种记号，舒尔数 $S(k)$ 是仍能避开该三元组的最大长度，因此 $f(k)=S(k)+1$。",
+      "id": "ordinary-schur-triple-zh",
+      "lean_fragment": "∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $k$，设 $f(k)$ 是最小的正整数 $N$，使得用 $k$ 种可用颜色任意给 $\\{1,\\ldots,N\\}$ 染色，都能找到同色三元组 $x,y,z$ 满足 $x+y=z$。",
+      "id": "least-forcing-threshold-zh",
+      "lean_fragment": "∃ N : ℕ, (N : ℝ) < C ^ k ∧\n    ∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is the limit of $f(k)^{1/k}$ as $k\\to\\infty$ finite?",
+      "id": "root-limit",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 0 < k →\n  ∃ N : ℕ, (N : ℝ) < C ^ k ∧\n    ∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős also expressed the question as a logarithmic lower bound on the minimum number of sum-free classes needed to partition $\\{1,\\ldots,N\\}$.",
+      "id": "inverse-sum-free-partition",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 0 < k →\n  ∃ N : ℕ, (N : ℝ) < C ^ k ∧\n    ∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，当 $k\\to\\infty$ 时，$f(k)^{1/k}$ 的极限是否有限？埃尔德什也用划分 $\\{1,\\ldots,N\\}$ 所需最少无和类数的对数下界表述了这个问题。",
+      "id": "equivalent-forms-zh",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 0 < k →\n  ∃ N : ℕ, (N : ℝ) < C ^ k ∧\n    ∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac36ced43b02b0cffd9665462c66c0edfdc215e0",
+  "reading": {
+    "en": {
+      "contribution": "A colouring is any map from the positive integer interval to the available colour labels. The Lean proposition asks for a forcing interval strictly below the exponential bound for each positive colour count. Such an interval exists exactly when the least forcing threshold lies below the bound.",
+      "credit": "Issai Schur established finite forcing and early bounds. Paul Erdős recorded the conjecture in 1961 and gave related formulations in 1962 and 1965. The 1961 text leaves the first proposer unnamed. Abbott and Hanson established the product inequality used for the root limit.",
+      "motivation": "Schur’s theorem gives a finite forcing threshold for each number of colours. Erdős’s question asks whether a single exponential bounds the thresholds for all positive colour counts.",
+      "statement": "For each positive integer $k$, let $f(k)$ be the least positive integer $N$ such that every colouring of $\\{1,\\ldots,N\\}$ with $k$ available colours contains a monochromatic triple $x,y,z$ with $x+y=z$.\n\nIs there a real constant $c>0$, independent of $k$, such that\n$$\nf(k)<c^k\\qquad\\text{for every positive integer }k?\n$$\nEquivalently, is the limit of $f(k)^{1/k}$ as $k\\to\\infty$ finite? Erdős also expressed the question as a logarithmic lower bound on the minimum number of sum-free classes needed to partition $\\{1,\\ldots,N\\}$.",
+      "title": "Do Schur numbers have a uniform exponential upper bound?"
+    },
+    "zh": {
+      "contribution": "染色是从正整数初段到可用颜色标签的任意映射。Lean 命题要求每个正颜色数都有严格短于指数界的强制区间，这等价于最小强制阈值严格小于该界。",
+      "credit": "伊萨伊·舒尔证明了有限强制性并给出早期界。保罗·埃尔德什于 1961 年记录猜想，随后于 1962 年和 1965 年给出相关表述。1961 年原文未署首倡者。Abbott 与 Hanson 证明了推导根极限所用的乘积不等式。",
+      "motivation": "舒尔定理保证每个颜色数都有有限的强制阈值。这个问题询问同一个指数函数能否约束所有正颜色数的阈值。",
+      "statement": "对每个正整数 $k$，设 $f(k)$ 是最小的正整数 $N$，使得用 $k$ 种可用颜色任意给 $\\{1,\\ldots,N\\}$ 染色，都能找到同色三元组 $x,y,z$ 满足 $x+y=z$。\n\n是否存在与 $k$ 无关的实常数 $c>0$，使得\n$$\nf(k)<c^k\\qquad\\text{对所有正整数 }k\\text{ 成立}\n$$\n等价地，当 $k\\to\\infty$ 时，$f(k)^{1/k}$ 的极限是否有限？埃尔德什也用划分 $\\{1,\\ldots,N\\}$ 所需最少无和类数的对数下界表述了这个问题。",
+      "title": "舒尔数是否有统一的指数上界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210853-F378-SchurNumbersHaveUniformExponentialUpperBound",
+  "review_scope": {
+    "boundary_cases": "k=0 被显式排除。对 k>0，N=0 时有空映射且无三元组，N=1 时有着色且 1+1≠1。k=1 时 1+1=2 给出 f(1)=2，故正解的 C 必须大于 2。N=f(k) 正好首次强制，严格上界排除 N=C^k。",
+    "correspondence": {
+      "conclusion": "每个正 k 都存在严格短于 C^k 的强制区间。若存在此 N，则 f(k)≤N<C^k。若 f(k)<C^k，则直接取 N=f(k)，得到冻结命题。",
+      "correspondence": "管理详情和审核坐标均为 revision 4。中英文题名、题面、假设及来源均与管理详情逐字相符。两份冻结文件与此前审核的字节一致，实际 Target.lean 的 SHA-256 与审核坐标一致。KaTeX 0.19.1 严格模式渲染了两种语言的全部 34 处公式。",
+      "definitions": "f(k) 是区间 [1,N] 的最小正强制长度。S(k) 是同一三元组条件下最大的可避长度。限制颜色映射可见强制性随 N 单调，故 f(k)=S(k)+1。有限型元素 i 表示整数 i.val+1。",
+      "hypotheses": "C 是正实数且在全称颜色数 k 之前选取。k 是正自然数，N 是自然数。每个从 Fin N 到 Fin k 的映射都参与量化。三个见证均在 Fin N 内，允许两个加数相同。",
+      "reviewer": "site-review-0d2577-xWFqLA9MnNr6blYxIQaqMxSED0cMNfPeQntg",
+      "scope": "本条覆盖 E483 的统一指数上界及其有限根极限和普通无和类对数下界两种等价表述。原题一般估计、Turán 的互异加数区间题、H*、固定颜色数精确值、Gaiser 限制型问题与 E183 图边染色另有各自的范围。",
+      "source_statement": "Erdős 1961 年第 20 题从印刷页 232 底至 233 首段，先引舒尔定理，再写“it has been conjectured that”并列 f(n)<cⁿ 与 f(n)¹⁄ⁿ→C。1962 年印刷页 233 明写 C<∞。1965 年印刷页 188 末段问 H(n)>c log n。E483 的“In particular”标出本次所录的统一指数上界子问。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=13 https://users.renyi.hu/~p_erdos/1962-23.pdf#page=6 https://users.renyi.hu/~p_erdos/1965-02.pdf#page=8 https://www.erdosproblems.com/483"
+    },
+    "dependencies": "固定上游 FormalConjectures/ErdosProblems/483.lean，提交 9bc65daced6ad17f08f3fada894af359ce75c38b，Git blob 37042fa62e1cb70657f147a35b84b911a561202c。静态核读表明，该声明的 Forces 与 HasTriple 展开即实际目标，声明以 sorry 留待解答。舒尔定理给出最小值的存在性，Abbott–Hanson 乘积不等式与 Fekete 引理给出扩展根极限，H 的等价表述由分区色数与阈值的反演得到。https://matwbn.icm.edu.pl/ksiazki/aa/aa20/aa2028.pdf#page=4",
+    "domains": "正整数区间 [1,N] 与 Fin N 经 i↦i.val+1 双射。颜色是 k 个可用标签，函数可非满射。加法和等号在自然数上，N 转为实数与实数 C 的自然数次幂比较。",
+    "nonvacuity": "对正 k 总有常值着色，舒尔定理提供有限强制长度。有限个 k 的结果可由增大统一常数兼容，正解须覆盖全部 k。否解要求每个 C>0 都有某个 k>0，使所有 N<C^k 均存在避开该三元组的着色。",
+    "preparer": "site-publication-ac36ced43b02b0cffd9665462c66c0edfdc215e0",
+    "reviewer": "site-review-0d2577-xWFqLA9MnNr6blYxIQaqMxSED0cMNfPeQntg",
+    "source_sha256": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632",
+    "target_digest": "2cd6bf499761289d2060c3ff4ca8a12eedfee30ef836933f3fac535e29ac61aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some unsolved problems, 1961, Problem 20, printed pp. 232–233, especially the first paragraph on p. 233. Extremal problems in number theory, 1965, printed p. 188, gives the inverse formulation.",
+    "path": "README.md",
+    "prior_credit": "Issai Schur proved finite forcing and early bounds. Paul Erdős recorded the exponential conjecture in 1961 and posed the equivalent inverse form in 1965. The first proposer is undocumented in the sources examined. Abbott and Hanson established the product inequality for the root limit. Xu, Xie and Chen, Ageron and coauthors, Heule, Bengone and coauthors, and Chen, Zhu and Long supply quantitative or finite-colour results.",
+    "revision": "ac36ced43b02b0cffd9665462c66c0edfdc215e0",
+    "sha256": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632"
+  },
+  "source_digest": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632",
+  "sources": {
+    "README.md": {
+      "sha256": "65c79f39f6ec7ae38d54aa580ad380897836b6e306ac06fccb98d79fba232632"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 0 < k →\n  ∃ N : ℕ, (N : ℝ) < C ^ k ∧\n    ∀ χ : Fin N → Fin k,\n      ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧\n        χ a = χ b ∧ χ b = χ c\n)\n",
+    "state": "preparing",
+    "target_digest": "2cd6bf499761289d2060c3ff4ca8a12eedfee30ef836933f3fac535e29ac61aa"
+  },
+  "target_id": "proposition"
+}
